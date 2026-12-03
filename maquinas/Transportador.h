@@ -4,8 +4,11 @@
 #include "maquinas/Maquina.h"
 
 class Transportador : public Maquina {
+private:
+    Item* item;
 public:
     Transportador(int l, int c, Direcao dir);
+    ~Transportador() override;
 
     std::string getNome() const override;
     char getCaracterVisual() const override;

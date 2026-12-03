@@ -1,8 +1,13 @@
 #include "maquinas/Transportador.h"
+#include "simulador/Fabrica.h"
 #include "Settings.h"
 
 Transportador::Transportador(int l, int c, Direcao dir)
-    : Maquina(l, c, dir, Settings::transportador_custo, 'T') {}
+    : Maquina(l, c, dir, Settings::transportador_custo, 'T'), item(nullptr) {}
+
+Transportador::~Transportador() {
+    delete item;
+}
 
 std::string Transportador::getNome() const {
     return "Transportador";
@@ -10,6 +15,10 @@ std::string Transportador::getNome() const {
 
 
 char Transportador::getCaracterVisual() const {
+    if (item != nullptr) {
+        return item->getCaracter();
+    }
+
     switch (getDirecao()) {
         case Direcao::Cima:     return '^';
         case Direcao::Baixo:    return 'v';
@@ -20,19 +29,38 @@ char Transportador::getCaracterVisual() const {
 }
 
 bool Transportador::aceita(const Item&) const {
-    return false;  //...
+    return item == nullptr;
 }
 
-void Transportador::recebe(Item*, int) {
+void Transportador::recebe(Item* novo, int instante) {
+    novo->setInstanteRecebido(instante);
+    item = novo;
 }
 
-void Transportador::atua(Fabrica&) {
+void Transportador::atua(Fabrica& fabrica) {
+    if (item == nullptr) {
+        return;
+    }
+
+    if (item->getInstanteRecebido() >= fabrica.getInstante()) {
+        return;
+    }
+
+    if (tentaEntregar(fabrica, item)) {
+        item = nullptr;
+    }
 }
 
 int Transportador::getNumItens() const {
-    return 0;
+    if (item == nullptr) {
+        return 0;
+    }
+    return 1;
 }
 
 std::string Transportador::getConteudo() const {
-    return "vazio";
+    if (item == nullptr) {
+        return "vazio";
+    }
+    return item->getNome();
 }
