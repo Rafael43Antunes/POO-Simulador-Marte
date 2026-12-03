@@ -9,13 +9,8 @@
 
 class Silo : public Maquina {
 private:
-    struct No {
-        Item* item;
-        No* seguinte;
-    };
+    Item** itens;
 
-    No* primeiro;
-    No* ultimo;       // mais recente
     int total;
     int prob_perda;   // percentagem de perder o item mais antigo, por instante
 

@@ -5,13 +5,14 @@
 
 Silo::Silo(int l, int c, Direcao dir)
     : Maquina(l, c, dir, Settings::silo_custo, 'S'),
-      primeiro(nullptr), ultimo(nullptr), total(0), prob_perda(Settings::silo_prob_perda) {}
+      itens(nullptr), total(0), prob_perda(Settings::silo_prob_perda) {}
 
 // Os itens que ainda estiverem no silo perdem-se
 Silo::~Silo() {
-    while (primeiro != nullptr) {
-        delete retiraMaisAntigo();
+    for (int i = 0; i < total; i++) {
+        delete itens[i];
     }
+    delete [] itens;
 }
 
 std::string Silo::getNome() const {
@@ -19,33 +20,38 @@ std::string Silo::getNome() const {
 }
 
 void Silo::acrescenta(Item* item) {
-    No* novo = new No{item, nullptr};
+    Item** novo = new Item*[total + 1];
 
-    if (ultimo == nullptr) {
-        primeiro = novo;
-    } else {
-        ultimo->seguinte = novo;
+    for (int i = 0; i < total; i++) {
+        novo[i] = itens[i];
     }
-    ultimo = novo;
+    novo[total] = item;
+
+    delete [] itens;
+    itens = novo;
     total++;
 }
 
 Item* Silo::retiraMaisAntigo() {
-    if (primeiro == nullptr) {
+    if (total == 0) {
         return nullptr;
     }
 
-    No* no = primeiro;
-    Item* item = no->item;
+    Item* maisAntigo = itens[0];
 
-    primeiro = no->seguinte;
-    if (primeiro == nullptr) {
-        ultimo = nullptr;
+    if (total == 1) {
+        delete [] itens;
+        itens = nullptr;
+    } else {
+        Item** novo = new Item*[total - 1];
+        for (int i = 1; i < total - 1; i++) {
+             novo[i - 1] = itens[i];
+        }
+        delete [] itens;
+        itens = novo;
     }
-
-    delete no;
     total--;
-    return item;
+    return maisAntigo;
 }
 
 bool Silo::aceita(const Item&) const {
@@ -58,7 +64,7 @@ void Silo::recebe(Item* item, int instante) {
 }
 
 void Silo::atua(Fabrica& fabrica) {
-    if (primeiro == nullptr) {
+    if (total == 0) {
         return;
     }
 
@@ -66,17 +72,17 @@ void Silo::atua(Fabrica& fabrica) {
         delete retiraMaisAntigo();
         fabrica.regista("silo em " + Fabrica::posicaoParaTexto(getLinha(), getColuna()) + " perdeu item");
 
-        if (primeiro == nullptr) {
+        if (total == 0) {
             return;
         }
     }
 
-    if (primeiro->item->getInstanteRecebido() >= fabrica.getInstante()) {
+    if (itens[0]->getInstanteRecebido() >= fabrica.getInstante()) {
         return;
     }
 
-    if (tentaEntregar(fabrica, primeiro->item)) {
-        retiraMaisAntigo();   
+    if (tentaEntregar(fabrica, itens[0])) {
+        retiraMaisAntigo();
     }
 }
 
@@ -98,9 +104,11 @@ std::string Silo::getDetalhes() const {
         return texto + "nenhum";
     }
 
-    for (No* no = primeiro; no != nullptr; no = no->seguinte) {
-        texto += no->item->getCaracter();
-        if (no->seguinte != nullptr) texto += ' ';
+    for (int i = 0; i < total; ++i) {
+        texto += itens[i]->getCaracter();
+        if (i + 1 < total) {
+            texto += ' ';
+        }
     }
     return texto;
 }
