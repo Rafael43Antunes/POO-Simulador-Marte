@@ -3,9 +3,11 @@
 
 #include <string>
 
+class Item;
+
 class Terreno {
 public:
-    virtual ~Terreno() = default;
+    virtual ~Terreno();
 
     virtual char getCaracterVisual() const = 0;
     virtual bool aceitaMaquinas() const = 0;
@@ -46,6 +48,7 @@ public:
     bool isEsgotado() const override;
 
     int getQuantidade() const;
+    Item* extrai();
 };
 
 #endif //PROJETO_TERRENO_H

@@ -1,4 +1,7 @@
 #include "Terreno.h"
+#include "itens/Item.h"
+
+Terreno::~Terreno() {}
 
 std::string Terreno::getDescricao() const {
     return getNome();
@@ -70,4 +73,19 @@ bool Deposito::isEsgotado() const {
 
 int Deposito::getQuantidade() const {
     return quantidade;
+}
+
+Item *Deposito::extrai() {
+    if (quantidade <= 0) {
+        return nullptr;
+    }
+
+    quantidade--;
+
+    switch (tipo_material) {
+        case '%': return new MinerioFerro();
+        case '$': return new SilicioBruto();
+        case '~': return new Gelo();
+        default:  return nullptr;
+    }
 }
