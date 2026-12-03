@@ -4,8 +4,13 @@
 #include "maquinas/Maquina.h"
 
 class Perfuradora : public Maquina {
+private:
+    Item* item;
+    int contador;
+    int prob_perda;
 public:
     Perfuradora(int l, int c, Direcao dir);
+    ~Perfuradora() override;
 
     std::string getNome() const override;
 

@@ -15,6 +15,10 @@ bool Terreno::isEsgotado() const {
     return false;
 }
 
+Item* Terreno::extrai() {
+    return nullptr;
+}
+
 // --- Solo ---
 char Solo::getCaracterVisual() const {
     return ' ';

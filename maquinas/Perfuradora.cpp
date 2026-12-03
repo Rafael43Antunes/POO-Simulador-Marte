@@ -1,8 +1,15 @@
 #include "maquinas/Perfuradora.h"
+#include "simulador/Fabrica.h"
 #include "Settings.h"
+#include <cstdlib>
 
 Perfuradora::Perfuradora(int l, int c, Direcao dir)
-    : Maquina(l, c, dir, Settings::perfuradora_custo, 'P') {}
+    : Maquina(l, c, dir, Settings::perfuradora_custo, 'P'),
+      item(nullptr), contador(0), prob_perda(Settings::perfuradora_prob_perda) {}
+
+Perfuradora::~Perfuradora() {
+    delete item;
+}
 
 std::string Perfuradora::getNome() const {
     return "Perfuradora";
@@ -16,14 +23,55 @@ void Perfuradora::recebe(Item*, int) {
     //...
 }
 
-void Perfuradora::atua(Fabrica&) {
-    //...
+void Perfuradora::atua(Fabrica& fabrica) {
+    if (item != nullptr) {
+        if (item->getInstanteRecebido() < fabrica.getInstante()) {
+            if (tentaEntregar(fabrica, item)) {
+                item = nullptr;
+            }
+        }
+        return;
+    }
+
+    contador++;
+    if (contador < Settings::perfuradora_periodo) {
+        return;
+    }
+    contador = 0;
+
+    int l = getLinha();
+    int c = getColuna();
+    Terreno* terreno = fabrica.getTerreno(l, c);
+
+    Item* extraido = terreno->extrai();
+    if (extraido == nullptr) {
+        return;
+    }
+
+    if (terreno->isEsgotado()) {
+        fabrica.esgotaDeposito(l, c);
+    }
+
+    if (std::rand() % 100 < prob_perda) {
+        delete extraido;
+        fabrica.regista("perfuradora em " + Fabrica::posicaoParaTexto(l, c) + " perdeu item");
+        return;
+    }
+
+    extraido->setInstanteRecebido(fabrica.getInstante());
+    item = extraido;
 }
 
 int Perfuradora::getNumItens() const {
-    return 0;
+    if (item == nullptr) {
+        return 0;
+    }
+    return 1;
 }
 
 std::string Perfuradora::getConteudo() const {
-    return "vazia";
+    if (item == nullptr) {
+        return "vazia";
+    }
+    return item->getNome();
 }

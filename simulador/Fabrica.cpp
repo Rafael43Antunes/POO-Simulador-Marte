@@ -229,6 +229,19 @@ bool Fabrica::removeMaquina(int l, int c) {
     return true;
 }
 
+void Fabrica::esgotaDeposito(int l, int c) {
+    if (getTerreno(l, c) == nullptr) {
+        return;
+    }
+
+    int indice = (l * colunas) + c;
+    delete mapa[indice];
+    mapa[indice] = new Solo();
+
+    regista("deposito esgotado em " + posicaoParaTexto(l, c));
+}
+
+
 void Fabrica::avancaInstante() {
     eventos.clear();
     instante++;

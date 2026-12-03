@@ -16,6 +16,8 @@ public:
     virtual std::string getDescricao() const;
     virtual bool isSolo() const;
     virtual bool isEsgotado() const;
+
+    virtual Item* extrai();
 };
 
 class Solo : public Terreno {
@@ -47,8 +49,10 @@ public:
     std::string getDescricao() const override;
     bool isEsgotado() const override;
 
+
+
     int getQuantidade() const;
-    Item* extrai();
+    Item* extrai() override;
 };
 
 #endif //PROJETO_TERRENO_H

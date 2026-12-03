@@ -54,6 +54,7 @@ public:
     bool colocaMaquina(Maquina* maquina);
 
     bool removeMaquina(int l, int c);
+    void esgotaDeposito(int l, int c);
 
     void avancaInstante();
 
