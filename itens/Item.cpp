@@ -96,3 +96,15 @@ char KitHabitat::getCaracter() const {
 int KitHabitat::getValor() const {
     return Settings::valor_kit_habitat;
 }
+
+ProdutoRefinado* MinerioFerro::refina() const {
+    return new PlacaFerro();
+}
+
+ProdutoRefinado* SilicioBruto::refina() const {
+    return new SilicioPuro();
+}
+
+ProdutoRefinado* Gelo::refina() const {
+    return new Agua();
+}

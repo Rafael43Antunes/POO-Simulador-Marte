@@ -4,8 +4,14 @@
 #include "maquinas/Maquina.h"
 
 class Refinaria : public Maquina {
+private:
+    MateriaPrima* materia;
+    ProdutoRefinado* produto;
+    int restantes;
+
 public:
     Refinaria(int l, int c, Direcao dir);
+    ~Refinaria() override;
 
     std::string getNome() const override;
 
@@ -15,6 +21,7 @@ public:
 
     int getNumItens() const override;
     std::string getConteudo() const override;
+    std::string getDetalhes() const override;
 };
 
 #endif //PROJETO_REFINARIA_H
