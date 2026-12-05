@@ -1,15 +1,23 @@
-//
-// Created by rafao on 20/11/2026.
-//
-
 #ifndef PROJETO_OFICINA_H
 #define PROJETO_OFICINA_H
 
 #include "maquinas/Maquina.h"
 
 class Oficina : public Maquina {
+private:
+    int placas;
+    int silicio;
+    int agua;
+    int restantes;
+    int instante_inicio;
+    int duracao;
+    KitHabitat* kit;       
+
+    bool temTudo() const;
+
 public:
     Oficina(int l, int c, Direcao dir);
+    ~Oficina() override;
 
     std::string getNome() const override;
 
@@ -19,7 +27,7 @@ public:
 
     int getNumItens() const override;
     std::string getConteudo() const override;
+    std::string getDetalhes() const override;
 };
-
 
 #endif //PROJETO_OFICINA_H

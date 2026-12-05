@@ -1,15 +1,17 @@
-//
-// Created by rafao on 20/11/2026.
-//
-
 #ifndef PROJETO_LANCADOR_H
 #define PROJETO_LANCADOR_H
 
 #include "maquinas/Maquina.h"
 
 class Lancador : public Maquina {
+private:
+    Item* item;
+    int recarga;
+    int prob_perda;    
+
 public:
     Lancador(int l, int c, Direcao dir);
+    ~Lancador() override;
 
     std::string getNome() const override;
 
@@ -19,7 +21,7 @@ public:
 
     int getNumItens() const override;
     std::string getConteudo() const override;
+    std::string getDetalhes() const override;
 };
-
 
 #endif //PROJETO_LANCADOR_H

@@ -1,33 +1,80 @@
-//
-// Created by rafao on 20/11/2026.
-//
-
+#include <cstdlib>
 #include "maquinas/Lancador.h"
+#include "simulador/Fabrica.h"
 #include "Settings.h"
 
 Lancador::Lancador(int l, int c, Direcao dir)
-    : Maquina(l, c, dir, Settings::lancador_custo, 'L') {}
+    : Maquina(l, c, dir, Settings::lancador_custo, 'L'),
+      item(nullptr), recarga(0), prob_perda(Settings::lancador_prob_perda) {}
+
+Lancador::~Lancador() {
+    delete item;
+}
 
 std::string Lancador::getNome() const {
     return "Lancador";
 }
 
 bool Lancador::aceita(const Item&) const {
-    return false;  //...
+    return item == nullptr;
 }
 
-void Lancador::recebe(Item*, int) {
-    //...
+void Lancador::recebe(Item* novo, int instante) {
+    novo->setInstanteRecebido(instante);
+    item = novo;
 }
 
-void Lancador::atua(Fabrica&) {
-    //...
+void Lancador::atua(Fabrica& fabrica) {
+    if (recarga > 0) {
+        recarga--;
+    }
+
+    if (item == nullptr) {
+        return;
+    }
+
+    if (item->getInstanteRecebido() >= fabrica.getInstante()) {
+        return;
+    }
+
+    if (recarga > 0) {
+        return;
+    }
+
+    // Dispara
+    if (std::rand() % 100 < prob_perda) {
+        fabrica.regista("lancador em " + Fabrica::posicaoParaTexto(getLinha(), getColuna()) + " perdeu item");
+    } else {
+        int valor = item->getValor();
+        fabrica.alteraCreditos(valor);
+        fabrica.regista(std::string("enviado ") + item->getCaracter() +
+                        " (+" + std::to_string(valor) + " creditos)");
+    }
+
+    delete item;
+    item = nullptr;
+    recarga = Settings::lancador_recarga;
 }
 
 int Lancador::getNumItens() const {
-    return 0;
+    if (item == nullptr) {
+        return 0;
+    }
+    return 1;
 }
 
 std::string Lancador::getConteudo() const {
-    return "vazia";
+    if (item == nullptr) {
+        return "vazio";
+    }
+    return item->getNome();
+}
+
+std::string Lancador::getDetalhes() const {
+    std::string texto = "probabilidade de perda: " + std::to_string(prob_perda) + "%; recarga: " +
+                        std::to_string(recarga) + " instantes; ";
+    if (item == nullptr) {
+        return texto + "sem item por lancar";
+    }
+    return texto + "item por lancar: " + item->getNome();
 }
