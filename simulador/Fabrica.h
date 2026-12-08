@@ -7,17 +7,21 @@
 #include "ecra/Ecra.h"
 
 class Maquina;
+class Engenheiro;
 
 class Fabrica {
 private:
     int linhas;
     int colunas;
-    Terreno** mapa;        // terreno de cada posicao (grelha achatada: linha * colunas + coluna)
-    Maquina** maquinas;    // maquina de cada posicao (nullptr se nao existir), mesma indexacao
+    Terreno** mapa;
+    Maquina** maquinas;
     int creditos;
     int instante;
     int num_maquinas;
     std::vector<std::string> eventos;
+
+    std::vector<Engenheiro*> engenheiros;
+    int proximo_id;
 
     Fabrica(int num_linhas, int num_colunas, bool aleatoria);
 
@@ -55,6 +59,12 @@ public:
 
     bool removeMaquina(int l, int c);
     void esgotaDeposito(int l, int c);
+
+    int getNumEngenheiros() const;
+    Engenheiro* getEngenheiro(int id) const;
+    Engenheiro* contrata(const std::string& nome);
+    bool despede(int id);
+    bool atribui(int id, int l, int c);
 
     void avancaInstante();
 

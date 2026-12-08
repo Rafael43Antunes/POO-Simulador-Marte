@@ -1,8 +1,11 @@
 #include <cstdlib>
 #include <fstream>
+#include <cstddef>
+
 #include "simulador/Fabrica.h"
 #include "maquinas/Maquina.h"
 #include "Settings.h"
+#include "simulador/Engenheiro.h"
 
 namespace {
     int limita(int valor, int maximo) {
@@ -20,7 +23,7 @@ Fabrica::Fabrica(int num_linhas, int num_colunas, bool aleatoria)
     : linhas(num_linhas), colunas(num_colunas),
       mapa(new Terreno*[num_linhas * num_colunas]),
       maquinas(new Maquina*[num_linhas * num_colunas]),
-      creditos(Settings::fabrica_creditos_iniciais), instante(0), num_maquinas(0) {
+      creditos(Settings::fabrica_creditos_iniciais), instante(0), num_maquinas(0), proximo_id(1) {
     inicializaSolo();
 
     for (int i = 0; i < num_linhas * num_colunas; ++i) {
@@ -36,6 +39,10 @@ Fabrica::Fabrica(int num_linhas, int num_colunas, bool aleatoria)
 }
 
 Fabrica::~Fabrica() {
+    for (Engenheiro* e : engenheiros) {
+        delete e;
+    }
+
     int total_posicoes = linhas * colunas;
     for (int i = 0; i < total_posicoes; ++i) {
         delete maquinas[i];
@@ -223,7 +230,13 @@ bool Fabrica::removeMaquina(int l, int c) {
     }
 
     int indice = (l * colunas) + c;
-    delete maquinas[indice];
+    Maquina* vendida = maquinas[indice];
+    for (Engenheiro* e : engenheiros) {
+        if (e->getMaquina() == vendida) {
+            e->setMaquina(nullptr);
+        }
+    }
+    delete vendida;
     maquinas[indice] = nullptr;
     num_maquinas--;
     return true;
@@ -289,4 +302,55 @@ void Fabrica::desenha(Ecra& ecra) const {
             }
         }
     }
+}
+
+int Fabrica::getNumEngenheiros() const {
+    return static_cast<int>(engenheiros.size());
+}
+
+Engenheiro* Fabrica::getEngenheiro(int id) const {
+    for (Engenheiro* e : engenheiros) {
+        if (e->getId() == id) {
+            return e;
+        }
+    }
+    return nullptr;
+}
+
+Engenheiro* Fabrica::contrata(const std::string& nome) {
+    Engenheiro* novo = new Engenheiro(proximo_id, nome);
+    proximo_id++;
+    engenheiros.push_back(novo);
+    creditos -= Settings::engenheiro_custo_contratacao;
+    return novo;
+}
+
+bool Fabrica::despede(int id) {
+    for (std::size_t i = 0; i < engenheiros.size(); ++i) {
+        if (engenheiros[i]->getId() == id) {
+            Engenheiro* e = engenheiros[i];
+            if (e->getMaquina() != nullptr) {
+                e->getMaquina()->removeEngenheiro();
+            }
+            delete e;
+            engenheiros.erase(engenheiros.begin() + static_cast<std::ptrdiff_t>(i));
+            return true;
+        }
+    }
+    return false;
+}
+
+bool Fabrica::atribui(int id, int l, int c) {
+    Engenheiro* e = getEngenheiro(id);
+    Maquina* m = getMaquina(l, c);
+    if (e == nullptr || m == nullptr) {
+        return false;
+    }
+
+    if (e->getMaquina() != nullptr) {
+        e->getMaquina()->removeEngenheiro();
+    }
+    e->setMaquina(m);
+    m->adicionaEngenheiro();
+    return true;
 }
