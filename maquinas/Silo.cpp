@@ -116,3 +116,19 @@ std::string Silo::getDetalhes() const {
 int Silo::getProbPerda() const {
     return prob_perda;
 }
+
+
+int Silo::getCustoMelhoria() const {
+    return Settings::silo_melhoria_custo;
+}
+
+bool Silo::podeMelhorar() const {
+    return prob_perda > 0;
+}
+
+void Silo::melhora() {
+    prob_perda -= Settings::silo_melhoria_reducao_prob;
+    if (prob_perda < 0) {
+        prob_perda = 0;
+    }
+}

@@ -75,3 +75,23 @@ std::string Perfuradora::getConteudo() const {
     }
     return item->getNome();
 }
+
+int Perfuradora::getCustoMelhoria() const {
+    return Settings::perfuradora_melhoria_custo;
+}
+
+bool Perfuradora::podeMelhorar() const {
+    return prob_perda > 0;
+}
+
+void Perfuradora::melhora() {
+    prob_perda -= Settings::perfuradora_melhoria_reducao_prob;
+    if (prob_perda < 0) {
+        prob_perda = 0;
+    }
+}
+
+std::string Perfuradora::getDetalhes() const {
+    return "probabilidade de perda: " + std::to_string(prob_perda) + "%; engenheiros: " +
+           std::to_string(getNumEngenheiros());
+}

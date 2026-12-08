@@ -22,6 +22,10 @@ public:
     int getNumItens() const override;
     std::string getConteudo() const override;
     std::string getDetalhes() const override;
+
+    int getCustoMelhoria() const override;
+    bool podeMelhorar() const override;
+    void melhora() override;
 };
 
 #endif //PROJETO_LANCADOR_H

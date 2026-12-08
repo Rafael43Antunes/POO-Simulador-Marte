@@ -105,3 +105,15 @@ void Maquina::removeEngenheiro() {
         num_engenheiros--;
     }
 }
+
+int Maquina::getCustoMelhoria() const {
+    return -1;
+}
+
+bool Maquina::podeMelhorar() const {
+    return false;
+}
+
+void Maquina::melhora() {
+}
+

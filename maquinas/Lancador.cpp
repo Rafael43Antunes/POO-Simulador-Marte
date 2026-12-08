@@ -78,3 +78,18 @@ std::string Lancador::getDetalhes() const {
     }
     return texto + "item por lancar: " + item->getNome();
 }
+
+int Lancador::getCustoMelhoria() const {
+    return Settings::lancador_melhoria_custo;
+}
+
+bool Lancador::podeMelhorar() const {
+    return prob_perda > 0;
+}
+
+void Lancador::melhora() {
+    prob_perda -= Settings::lancador_melhoria_reducao_prob;
+    if (prob_perda < 0) {
+        prob_perda = 0;
+    }
+}

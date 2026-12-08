@@ -57,6 +57,11 @@ public:
     virtual std::string getDetalhes() const;
 
     std::string getInfo() const;
+
+
+    virtual int getCustoMelhoria() const;
+    virtual bool podeMelhorar() const;
+    virtual void melhora();
 };
 
 #endif //PROJETO_MAQUINA_H

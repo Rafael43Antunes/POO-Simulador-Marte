@@ -11,6 +11,7 @@ private:
     int restantes;
     int instante_inicio;
     int duracao;
+    int melhorias;
     KitHabitat* kit;       
 
     bool temTudo() const;
@@ -28,6 +29,10 @@ public:
     int getNumItens() const override;
     std::string getConteudo() const override;
     std::string getDetalhes() const override;
+
+    int getCustoMelhoria() const override;
+    bool podeMelhorar() const override;
+    void melhora() override;
 };
 
 #endif //PROJETO_OFICINA_H

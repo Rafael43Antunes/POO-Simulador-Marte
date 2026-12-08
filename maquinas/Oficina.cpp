@@ -5,7 +5,7 @@
 Oficina::Oficina(int l, int c, Direcao dir)
     : Maquina(l, c, dir, Settings::oficina_custo, 'O'),
       placas(0), silicio(0), agua(0), restantes(0), instante_inicio(0),
-      duracao(Settings::oficina_duracao), kit(nullptr) {}
+      duracao(Settings::oficina_duracao), melhorias(0), kit(nullptr) {}
 
 Oficina::~Oficina() {
     delete kit;
@@ -116,4 +116,18 @@ std::string Oficina::getDetalhes() const {
         return texto + "a produzir, faltam " + std::to_string(restantes) + " instantes";
     }
     return texto + "a aguardar ingredientes";
+}
+
+int Oficina::getCustoMelhoria() const {
+    return Settings::oficina_melhoria_custo;
+}
+
+bool Oficina::podeMelhorar() const {
+    return melhorias < Settings::oficina_melhoria_max &&
+           duracao > Settings::maquina_duracao_minima;
+}
+
+void Oficina::melhora() {
+    duracao -= Settings::oficina_melhoria_reducao_duracao;
+    melhorias++;
 }

@@ -35,6 +35,10 @@ public:
     std::string getDetalhes() const override;
 
     int getProbPerda() const;
+
+    int getCustoMelhoria() const override;
+    bool podeMelhorar() const override;
+    void melhora() override;
 };
 
 #endif //PROJETO_SILO_H
