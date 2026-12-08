@@ -3,6 +3,7 @@
 
 #include <string>
 #include <vector>
+#include <map>
 #include "terreno/Terreno.h"
 #include "ecra/Ecra.h"
 
@@ -22,6 +23,8 @@ private:
 
     std::vector<Engenheiro*> engenheiros;
     int proximo_id;
+
+    std::map<std::string, int> enviados;
 
     Fabrica(int num_linhas, int num_colunas, bool aleatoria);
 
@@ -74,6 +77,9 @@ public:
     const std::vector<std::string>& getEventos() const;
 
     void desenha(Ecra& ecra) const;
+
+    void registaEnvio(const std::string& nome_item);
+    const std::map<std::string, int>& getEnviados() const;
 };
 
 #endif //PROJETO_FABRICA_H

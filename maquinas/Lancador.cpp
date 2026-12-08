@@ -47,6 +47,7 @@ void Lancador::atua(Fabrica& fabrica) {
     } else {
         int valor = item->getValor();
         fabrica.alteraCreditos(valor);
+        fabrica.registaEnvio(item->getNome());
         fabrica.regista(std::string("enviado ") + item->getCaracter() +
                         " (+" + std::to_string(valor) + " creditos)");
     }

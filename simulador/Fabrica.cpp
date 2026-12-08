@@ -371,3 +371,11 @@ void Fabrica::pagaSalarios() {
         regista("engenheiros saem (sem cred.)");
     }
 }
+
+void Fabrica::registaEnvio(const std::string& nome_item) {
+    enviados[nome_item]++;
+}
+
+const std::map<std::string, int>& Fabrica::getEnviados() const {
+    return enviados;
+}
