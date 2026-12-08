@@ -31,6 +31,8 @@ private:
     void espalhaDepositos(int num_depositos, char tipo);
     bool defineTerreno(int l, int c, char simbolo);
 
+    void pagaSalarios();
+
 public:
     Fabrica(int num_linhas, int num_colunas);
     ~Fabrica();

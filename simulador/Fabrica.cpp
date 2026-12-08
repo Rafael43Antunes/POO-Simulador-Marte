@@ -267,6 +267,8 @@ void Fabrica::avancaInstante() {
             }
         }
     }
+
+    pagaSalarios();
 }
 
 void Fabrica::regista(const std::string& evento) {
@@ -353,4 +355,19 @@ bool Fabrica::atribui(int id, int l, int c) {
     e->setMaquina(m);
     m->adicionaEngenheiro();
     return true;
+}
+
+void Fabrica::pagaSalarios() {
+    if (engenheiros.empty()) {
+        return;
+    }
+
+    creditos -= getNumEngenheiros() * Settings::engenheiro_salario;
+
+    if (creditos <= 0) {
+        while (!engenheiros.empty()) {
+            despede(engenheiros.front()->getId());
+        }
+        regista("engenheiros saem (sem cred.)");
+    }
 }
