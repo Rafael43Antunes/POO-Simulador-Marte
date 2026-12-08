@@ -93,3 +93,15 @@ Item *Deposito::extrai() {
         default:  return nullptr;
     }
 }
+
+Terreno* Solo::clone() const {
+    return new Solo(*this);
+}
+
+Terreno* Cratera::clone() const {
+    return new Cratera(*this);
+}
+
+Terreno* Deposito::clone() const {
+    return new Deposito(*this);
+}

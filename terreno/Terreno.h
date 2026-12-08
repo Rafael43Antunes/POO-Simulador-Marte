@@ -13,6 +13,8 @@ public:
     virtual bool aceitaMaquinas() const = 0;
     virtual std::string getNome() const = 0;
 
+    virtual Terreno* clone() const = 0;
+
     virtual std::string getDescricao() const;
     virtual bool isSolo() const;
     virtual bool isEsgotado() const;
@@ -26,6 +28,8 @@ public:
     bool aceitaMaquinas() const override;
     std::string getNome() const override;
     bool isSolo() const override;
+
+    Terreno* clone() const override;
 };
 
 class Cratera : public Terreno {
@@ -33,6 +37,8 @@ public:
     char getCaracterVisual() const override;
     bool aceitaMaquinas() const override;
     std::string getNome() const override;
+
+    Terreno* clone() const override;
 };
 
 class Deposito : public Terreno {
@@ -49,6 +55,8 @@ public:
     std::string getDescricao() const override;
     bool isEsgotado() const override;
 
+
+    Terreno* clone() const override;
 
 
     int getQuantidade() const;
