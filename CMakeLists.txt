@@ -63,6 +63,8 @@ add_executable(Projeto main.cpp
         comandos/ComandoAtribui.cpp
         comandos/ComandoAtribui.h
         comandos/ComandoDespede.cpp
-        comandos/ComandoDespede.h)
+        comandos/ComandoDespede.h
+        comandos/ComandoMelhora.cpp
+        comandos/ComandoMelhora.h)
 
 target_include_directories(Projeto PRIVATE ${CMAKE_SOURCE_DIR})
