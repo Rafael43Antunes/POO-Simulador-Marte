@@ -47,7 +47,7 @@ void Oficina::recebe(Item* item, int instante) {
     }
     delete item;
     if (temTudo()) {
-        restantes = duracao;
+        restantes = duracaoEfetiva(duracao);
         instante_inicio = instante;
     }
 }

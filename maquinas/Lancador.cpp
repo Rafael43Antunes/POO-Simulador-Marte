@@ -53,7 +53,7 @@ void Lancador::atua(Fabrica& fabrica) {
 
     delete item;
     item = nullptr;
-    recarga = Settings::lancador_recarga;
+    recarga = duracaoEfetiva(Settings::lancador_recarga);
 }
 
 int Lancador::getNumItens() const {

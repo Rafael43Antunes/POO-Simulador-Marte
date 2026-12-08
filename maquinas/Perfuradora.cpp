@@ -34,7 +34,7 @@ void Perfuradora::atua(Fabrica& fabrica) {
     }
 
     contador++;
-    if (contador < Settings::perfuradora_periodo) {
+    if (contador < duracaoEfetiva(Settings::perfuradora_periodo)) {
         return;
     }
     contador = 0;

@@ -31,7 +31,7 @@ void Refinaria::recebe(Item* item, int instante) {
 
     nova->setInstanteRecebido(instante);
     materia = nova;
-    restantes = Settings::refinaria_duracao;
+    restantes = duracaoEfetiva(Settings::refinaria_duracao);
 }
 
 void Refinaria::atua(Fabrica& fabrica) {
