@@ -386,3 +386,26 @@ Engenheiro* Fabrica::getEngenheiroPorIndice(int indice) const {
     }
     return engenheiros[static_cast<std::size_t>(indice)];
 }
+
+Fabrica::Fabrica(const Fabrica& outra)
+    : linhas(outra.linhas), colunas(outra.colunas),
+      mapa(new Terreno*[outra.linhas * outra.colunas]),
+      maquinas(new Maquina*[outra.linhas * outra.colunas]),
+      creditos(outra.creditos), instante(outra.instante), num_maquinas(outra.num_maquinas),
+      proximo_id(outra.proximo_id), enviados(outra.enviados) {
+    int total_posicoes = linhas * colunas;
+    for (int i = 0; i < total_posicoes; ++i) {
+        mapa[i] = outra.mapa[i]->clone();
+
+        if (outra.maquinas[i] != nullptr) {
+            maquinas[i] = outra.maquinas[i]->clone();
+            maquinas[i]->removeTodosEngenheiros();
+        } else {
+            maquinas[i] = nullptr;
+        }
+    }
+
+    for (Engenheiro* e : outra.engenheiros) {
+        engenheiros.push_back(new Engenheiro(e->getId(), e->getNome()));
+    }
+}

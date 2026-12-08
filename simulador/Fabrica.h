@@ -40,8 +40,7 @@ public:
     Fabrica(int num_linhas, int num_colunas);
     ~Fabrica();
 
-    Fabrica(const Fabrica&) = delete;
-    Fabrica& operator=(const Fabrica&) = delete;
+    Fabrica(const Fabrica& outra);
 
     static bool dimensoesValidas(int num_linhas, int num_colunas);
     static Fabrica* carrega(const std::string& nome_ficheiro);
