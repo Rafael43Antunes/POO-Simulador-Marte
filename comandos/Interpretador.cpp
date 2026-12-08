@@ -13,6 +13,9 @@
 #include "comandos/ComandoEstado.h"
 #include "comandos/ComandoAjuda.h"
 #include "comandos/ComandoExecuta.h"
+#include "comandos/ComandoContrata.h"
+#include "comandos/ComandoAtribui.h"
+#include "comandos/ComandoDespede.h"
 
 Comando* Interpretador::cria(const std::string& nome) {
     if (nome == "fim")
@@ -37,6 +40,12 @@ Comando* Interpretador::cria(const std::string& nome) {
         return new ComandoAjuda();
     if (nome == "executa")
         return new ComandoExecuta();
+    if (nome == "contrata")
+        return new ComandoContrata();
+    if (nome == "atribui")
+        return new ComandoAtribui();
+    if (nome == "despede")
+        return new ComandoDespede();
     return nullptr;
 }
 

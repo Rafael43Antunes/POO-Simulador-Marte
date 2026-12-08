@@ -57,6 +57,12 @@ add_executable(Projeto main.cpp
         comandos/ComandoExecuta.cpp
         comandos/ComandoExecuta.h
         simulador/Engenheiro.cpp
-        simulador/Engenheiro.h)
+        simulador/Engenheiro.h
+        comandos/ComandoContrata.cpp
+        comandos/ComandoContrata.h
+        comandos/ComandoAtribui.cpp
+        comandos/ComandoAtribui.h
+        comandos/ComandoDespede.cpp
+        comandos/ComandoDespede.h)
 
 target_include_directories(Projeto PRIVATE ${CMAKE_SOURCE_DIR})
