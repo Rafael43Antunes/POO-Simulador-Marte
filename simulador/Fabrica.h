@@ -71,6 +71,8 @@ public:
     bool despede(int id);
     bool atribui(int id, int l, int c);
 
+    Engenheiro* getEngenheiroPorIndice(int indice) const;
+
     void avancaInstante();
 
     void regista(const std::string& evento);

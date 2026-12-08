@@ -379,3 +379,10 @@ void Fabrica::registaEnvio(const std::string& nome_item) {
 const std::map<std::string, int>& Fabrica::getEnviados() const {
     return enviados;
 }
+
+Engenheiro* Fabrica::getEngenheiroPorIndice(int indice) const {
+    if (indice < 0 || indice >= getNumEngenheiros()) {
+        return nullptr;
+    }
+    return engenheiros[static_cast<std::size_t>(indice)];
+}

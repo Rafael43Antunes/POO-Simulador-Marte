@@ -81,7 +81,8 @@ std::string Maquina::getDetalhes() const {
 
 std::string Maquina::getInfo() const {
     return getNome() + " (" + simbolo + ") em " + Fabrica::posicaoParaTexto(linha, coluna) +
-           ", direcao " + direcaoParaChar(direcao) + ", " + getConteudo();
+           ", direcao " + direcaoParaChar(direcao) + ", engenheiros: " +
+           std::to_string(num_engenheiros) + ", " + getConteudo();
 }
 
 int Maquina::duracaoEfetiva(int base) const {
