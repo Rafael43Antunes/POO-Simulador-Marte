@@ -132,3 +132,17 @@ void Silo::melhora() {
         prob_perda = 0;
     }
 }
+
+Silo::Silo(const Silo& outra)
+    : Maquina(outra), itens(nullptr), total(outra.total), prob_perda(outra.prob_perda) {
+    if (total > 0) {
+        itens = new Item*[total];
+        for (int i = 0; i < total; ++i) {
+            itens[i] = outra.itens[i]->clone();
+        }
+    }
+}
+
+Silo* Silo::clone() const {
+    return new Silo(*this);
+}

@@ -33,6 +33,10 @@ public:
     int getCustoMelhoria() const override;
     bool podeMelhorar() const override;
     void melhora() override;
+
+    Oficina(const Oficina& outra);
+    Oficina& operator=(const Oficina&) = delete;
+    Oficina* clone() const override;
 };
 
 #endif //PROJETO_OFICINA_H

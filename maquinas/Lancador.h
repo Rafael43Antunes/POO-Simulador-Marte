@@ -26,6 +26,10 @@ public:
     int getCustoMelhoria() const override;
     bool podeMelhorar() const override;
     void melhora() override;
+
+    Lancador(const Lancador& outra);
+    Lancador& operator=(const Lancador&) = delete;
+    Lancador* clone() const override;
 };
 
 #endif //PROJETO_LANCADOR_H

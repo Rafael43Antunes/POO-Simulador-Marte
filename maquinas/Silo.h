@@ -21,8 +21,10 @@ public:
     Silo(int l, int c, Direcao dir);
     ~Silo() override;
 
-    Silo(const Silo&) = delete;
+
+    Silo(const Silo& outra);
     Silo& operator=(const Silo&) = delete;
+    Silo* clone() const override;
 
     std::string getNome() const override;
 

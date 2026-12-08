@@ -64,3 +64,14 @@ std::string Transportador::getConteudo() const {
     }
     return item->getNome();
 }
+
+Transportador::Transportador(const Transportador& outra)
+    : Maquina(outra), item(nullptr) {
+    if (outra.item != nullptr) {
+        item = outra.item->clone();
+    }
+}
+
+Transportador* Transportador::clone() const {
+    return new Transportador(*this);
+}

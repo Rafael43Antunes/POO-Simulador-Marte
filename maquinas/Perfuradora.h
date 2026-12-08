@@ -25,6 +25,10 @@ public:
     bool podeMelhorar() const override;
     void melhora() override;
     std::string getDetalhes() const override;
+
+    Perfuradora(const Perfuradora& outra);
+    Perfuradora& operator=(const Perfuradora&) = delete;
+    Perfuradora* clone() const override;
 };
 
 #endif //PROJETO_PERFURADORA_H

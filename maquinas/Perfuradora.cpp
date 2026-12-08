@@ -95,3 +95,14 @@ std::string Perfuradora::getDetalhes() const {
     return "probabilidade de perda: " + std::to_string(prob_perda) + "%; engenheiros: " +
            std::to_string(getNumEngenheiros());
 }
+
+Perfuradora::Perfuradora(const Perfuradora& outra)
+    : Maquina(outra), item(nullptr), contador(outra.contador), prob_perda(outra.prob_perda) {
+    if (outra.item != nullptr) {
+        item = outra.item->clone();
+    }
+}
+
+Perfuradora* Perfuradora::clone() const {
+    return new Perfuradora(*this);
+}

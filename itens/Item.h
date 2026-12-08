@@ -31,6 +31,7 @@ public:
 };
 
 class ProdutoRefinado : public Item {
+public:
     ProdutoRefinado* clone() const override = 0;
 };
 

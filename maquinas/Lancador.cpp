@@ -94,3 +94,14 @@ void Lancador::melhora() {
         prob_perda = 0;
     }
 }
+
+Lancador::Lancador(const Lancador& outra)
+    : Maquina(outra), item(nullptr), recarga(outra.recarga), prob_perda(outra.prob_perda) {
+    if (outra.item != nullptr) {
+        item = outra.item->clone();
+    }
+}
+
+Lancador* Lancador::clone() const {
+    return new Lancador(*this);
+}

@@ -39,7 +39,10 @@ public:
 
     int getNumEngenheiros() const;
     void adicionaEngenheiro();
+
+    virtual Maquina* clone() const = 0;
     void removeEngenheiro();
+    void removeTodosEngenheiros();
 
     virtual char getCaracterVisual() const;
 

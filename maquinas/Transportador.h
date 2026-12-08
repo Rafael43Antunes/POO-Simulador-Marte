@@ -19,6 +19,10 @@ public:
 
     int getNumItens() const override;
     std::string getConteudo() const override;
+
+    Transportador(const Transportador& outra);
+    Transportador& operator=(const Transportador&) = delete;
+    Transportador* clone() const override;
 };
 
 #endif //PROJETO_TRANSPORTADOR_H

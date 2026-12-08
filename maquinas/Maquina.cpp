@@ -118,3 +118,7 @@ bool Maquina::podeMelhorar() const {
 void Maquina::melhora() {
 }
 
+void Maquina::removeTodosEngenheiros() {
+    num_engenheiros = 0;
+}
+

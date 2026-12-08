@@ -22,6 +22,10 @@ public:
     int getNumItens() const override;
     std::string getConteudo() const override;
     std::string getDetalhes() const override;
+
+    Refinaria(const Refinaria& outra);
+    Refinaria& operator=(const Refinaria&) = delete;
+    Refinaria* clone() const override;
 };
 
 #endif //PROJETO_REFINARIA_H

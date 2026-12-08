@@ -89,3 +89,17 @@ std::string Refinaria::getDetalhes() const {
     }
     return "sem operacao em curso";
 }
+
+Refinaria::Refinaria(const Refinaria& outra)
+    : Maquina(outra), materia(nullptr), produto(nullptr), restantes(outra.restantes) {
+    if (outra.materia != nullptr) {
+        materia = outra.materia->clone();
+    }
+    if (outra.produto != nullptr) {
+        produto = outra.produto->clone();
+    }
+}
+
+Refinaria* Refinaria::clone() const {
+    return new Refinaria(*this);
+}

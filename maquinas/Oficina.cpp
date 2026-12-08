@@ -131,3 +131,16 @@ void Oficina::melhora() {
     duracao -= Settings::oficina_melhoria_reducao_duracao;
     melhorias++;
 }
+
+Oficina::Oficina(const Oficina& outra)
+    : Maquina(outra), placas(outra.placas), silicio(outra.silicio), agua(outra.agua),
+      restantes(outra.restantes), instante_inicio(outra.instante_inicio),
+      duracao(outra.duracao), melhorias(outra.melhorias), kit(nullptr) {
+    if (outra.kit != nullptr) {
+        kit = outra.kit->clone();
+    }
+}
+
+Oficina* Oficina::clone() const {
+    return new Oficina(*this);
+}
