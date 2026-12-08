@@ -108,3 +108,31 @@ ProdutoRefinado* SilicioBruto::refina() const {
 ProdutoRefinado* Gelo::refina() const {
     return new Agua();
 }
+
+MinerioFerro* MinerioFerro::clone() const {
+    return new MinerioFerro(*this);
+}
+
+SilicioBruto* SilicioBruto::clone() const {
+    return new SilicioBruto(*this);
+}
+
+Gelo* Gelo::clone() const {
+    return new Gelo(*this);
+}
+
+PlacaFerro* PlacaFerro::clone() const {
+    return new PlacaFerro(*this);
+}
+
+SilicioPuro* SilicioPuro::clone() const {
+    return new SilicioPuro(*this);
+}
+
+Agua* Agua::clone() const {
+    return new Agua(*this);
+}
+
+KitHabitat* KitHabitat::clone() const {
+    return new KitHabitat(*this);
+}
