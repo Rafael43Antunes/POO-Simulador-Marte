@@ -8,8 +8,7 @@
 #include "simulador/Fabrica.h"
 #include "Settings.h"
 
-Maquina::Maquina(int l, int c, Direcao dir, int custo_compra, char simb)
-    : linha(l), coluna(c), direcao(dir), custo(custo_compra), simbolo(simb) {}
+Maquina::Maquina(int l, int c, Direcao dir, int custo_compra, char simb) : linha(l), coluna(c), direcao(dir), custo(custo_compra), simbolo(simb), num_engenheiros(0) {}
 
 Maquina::~Maquina() {}
 
@@ -83,4 +82,26 @@ std::string Maquina::getDetalhes() const {
 std::string Maquina::getInfo() const {
     return getNome() + " (" + simbolo + ") em " + Fabrica::posicaoParaTexto(linha, coluna) +
            ", direcao " + direcaoParaChar(direcao) + ", " + getConteudo();
+}
+
+int Maquina::duracaoEfetiva(int base) const {
+    int duracao = base - (num_engenheiros * Settings::engenheiro_reducao_duracao);
+    if (duracao < Settings::maquina_duracao_minima) {
+        return Settings::maquina_duracao_minima;
+    }
+    return duracao;
+}
+
+int Maquina::getNumEngenheiros() const {
+    return num_engenheiros;
+}
+
+void Maquina::adicionaEngenheiro() {
+    num_engenheiros++;
+}
+
+void Maquina::removeEngenheiro() {
+    if (num_engenheiros > 0) {
+        num_engenheiros--;
+    }
 }

@@ -7,7 +7,6 @@
 
 class Fabrica;
 
-// Classe base de todas as maquinas: posicao fixa, direcao de saida, custo e simbolo.
 class Maquina {
 private:
     int linha;
@@ -15,11 +14,14 @@ private:
     Direcao direcao;
     int custo;
     char simbolo;
+    int num_engenheiros;
 
 protected:
     Maquina* vizinhoSaida(const Fabrica& fabrica) const;
 
     bool tentaEntregar(Fabrica& fabrica, Item* item);
+
+    int duracaoEfetiva(int base) const;
 
 public:
     Maquina(int l, int c, Direcao dir, int custo_compra, char simb);
@@ -34,6 +36,10 @@ public:
     Direcao getDirecao() const;
     void setDirecao(Direcao nova);
     int getCusto() const;
+
+    int getNumEngenheiros() const;
+    void adicionaEngenheiro();
+    void removeEngenheiro();
 
     virtual char getCaracterVisual() const;
 
