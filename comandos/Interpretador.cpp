@@ -60,7 +60,7 @@ Comando* Interpretador::cria(const std::string& nome) {
 
 std::vector<std::string> Interpretador::nomes() {
     return {"ajuda", "fabrica", "carrega", "avanca", "compra", "vende",
-            "roda", "estado", "lposicao", "executa", "fim", "contrata", "executa", "atribui",  "despede",  "melhora",
+            "roda", "estado", "lposicao", "fim", "contrata", "executa", "atribui",  "despede",  "melhora",
                "grava", "recupera"};
 }
 
