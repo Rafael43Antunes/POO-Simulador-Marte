@@ -8,6 +8,9 @@ Simulador::Simulador()
 
 Simulador::~Simulador() {
     delete fabrica;
+    for (auto& par : copias) {
+        delete par.second;
+    }
 }
 
 Fabrica* Simulador::getFabrica() const {
@@ -64,4 +67,19 @@ void Simulador::mostraEcra() {
     }
 
     ecra.mostra();
+}
+
+void Simulador::guardaCopia(const std::string& nome) {
+    Fabrica* anterior = copias[nome];   // nullptr se ainda nao existia
+    delete anterior;
+    copias[nome] = new Fabrica(*fabrica);
+}
+
+bool Simulador::recuperaCopia(const std::string& nome) {
+    std::map<std::string, Fabrica*>::const_iterator it = copias.find(nome);
+    if (it == copias.end()) {
+        return false;
+    }
+    defineFabrica(new Fabrica(*it->second));
+    return true;
 }

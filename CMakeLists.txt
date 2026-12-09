@@ -65,6 +65,10 @@ add_executable(Projeto main.cpp
         comandos/ComandoDespede.cpp
         comandos/ComandoDespede.h
         comandos/ComandoMelhora.cpp
-        comandos/ComandoMelhora.h)
+        comandos/ComandoMelhora.h
+        comandos/ComandoGrava.cpp
+        comandos/ComandoGrava.h
+        comandos/ComandoRecupera.cpp
+        comandos/ComandoRecupera.h)
 
 target_include_directories(Projeto PRIVATE ${CMAKE_SOURCE_DIR})
