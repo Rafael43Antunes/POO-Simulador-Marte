@@ -17,6 +17,8 @@
 #include "comandos/ComandoAtribui.h"
 #include "comandos/ComandoDespede.h"
 #include "comandos/ComandoMelhora.h"
+#include "comandos/ComandoGrava.h"
+#include "comandos/ComandoRecupera.h"
 
 Comando* Interpretador::cria(const std::string& nome) {
     if (nome == "fim")
@@ -49,12 +51,17 @@ Comando* Interpretador::cria(const std::string& nome) {
         return new ComandoDespede();
     if (nome == "melhora")
         return new ComandoMelhora();
+    if (nome == "grava")
+        return new ComandoGrava();
+    if (nome == "recupera")
+        return new ComandoRecupera();
     return nullptr;
 }
 
 std::vector<std::string> Interpretador::nomes() {
     return {"ajuda", "fabrica", "carrega", "avanca", "compra", "vende",
-            "roda", "estado", "lposicao", "executa", "fim", "contrata", "executa", "atribui",  "despede",  "melhora"};
+            "roda", "estado", "lposicao", "executa", "fim", "contrata", "executa", "atribui",  "despede",  "melhora",
+               "grava", "recupera"};
 }
 
 void Interpretador::processa(Simulador& sim, const std::string& linha) {
