@@ -42,7 +42,7 @@ void Simulador::mostraEcra() {
     ecra.escreveString(3, col_painel + 2, "Instante: " + std::to_string(fabrica->getInstante()));
     ecra.escreveString(4, col_painel + 2, "Creditos: " + std::to_string(fabrica->getCreditos()));
     ecra.escreveString(5, col_painel + 2, "Maquinas: " + std::to_string(fabrica->getNumMaquinas()));
-    ecra.escreveString(6, col_painel + 2, "Engenheiros: 0");
+    ecra.escreveString(6, col_painel + 2, "Engenheiros: " + std::to_string(fabrica->getNumEngenheiros()));
 
     ecra.escreveString(8, col_painel + 2, "No ultimo instante:");
 
